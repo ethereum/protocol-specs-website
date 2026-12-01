@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" role="img" aria-label="Specs [CL]">
+  <title>Specs [CL]</title>
+  <path d="M17 7H7v50h10" fill="none" stroke="#00766a" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M32 11v27l-12-7zM32 41v11L20 34z" fill="#00766a" fill-opacity="0.22"/>
+  <path d="M47 7h10v50H47" fill="none" stroke="#00766a" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M32 11l12 20-12 7z" fill="#00766a"/>
+  <path d="M32 41l12-7-12 18z" fill="#00766a" fill-opacity="0.6"/>
+</svg>

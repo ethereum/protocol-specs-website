@@ -34,7 +34,7 @@ extra_css = ["assets/stylesheets/fonts.css", "assets/stylesheets/extra.css"]
 
 [project.theme]
 logo = "assets/images/home/specs-dark.png"
-favicon = "assets/images/favicon.ico"
+favicon = "assets/images/favicon.svg"
 language = "en"
 
 # Template overrides: the 404 page and the blog partials.
@@ -72,19 +72,20 @@ features = [
     "toc.follow",
 ]
 
-# Light and dark mode. The colours themselves are set in
+# Dark and light mode. The first palette is the default for new visitors, so
+# the site opens in dark mode. The colours themselves are set in
 # docs/assets/stylesheets/extra.css (see "Palette" at the top).
-[[project.theme.palette]]
-scheme = "default"
-accent = "indigo"
-toggle.icon = "lucide/sun"
-toggle.name = "Switch to dark mode"
-
 [[project.theme.palette]]
 scheme = "slate"
 accent = "indigo"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+scheme = "default"
+accent = "indigo"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
 
 [project.extra]
 generator = false

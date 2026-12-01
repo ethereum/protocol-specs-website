@@ -1,0 +1,8 @@
+{#-
+  The favicon set in zensical.toml is an SVG that follows the browser's light
+  or dark tab bar. This adds an ICO for browsers that do not use SVG favicons.
+-#}
+{% extends "base.html" %}
+{% block extrahead %}
+  <link rel="icon" href="{{ 'assets/images/favicon.ico' | url }}" sizes="32x32">
+{% endblock %}

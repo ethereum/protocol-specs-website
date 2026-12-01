@@ -3,7 +3,10 @@ title: Specs [CL]
 description: Specs [CL] maintains the Ethereum consensus layer specifications, their reference tests and the c-kzg-4844 library.
 ---
 
-# Specs [CL]
+# Specs <span class="specs-cl">[CL]</span>
+
+![Specs [CL] logo](assets/images/home/specs-cl.svg){ .logo-light .about-logo }
+![Specs [CL] logo](assets/images/home/specs-cl-dark.svg){ .logo-dark .about-logo }
 
 We maintain the specification of Ethereum's proof-of-stake consensus layer: the rules every beacon node must follow. Its main home is [ethereum/consensus-specs](https://github.com/ethereum/consensus-specs), a Markdown specification that is also executable Python (the _pyspec_). Each release of the specs comes with the reference tests that consensus layer clients run to check their implementations.
 

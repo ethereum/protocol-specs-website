@@ -3,7 +3,10 @@ title: Specs [EL]
 description: Specs [EL] maintains the Ethereum execution layer specifications (EELS), the execution layer test suite and the tools that run it against clients.
 ---
 
-# Specs [EL]
+# Specs <span class="specs-el">[EL]</span>
+
+![Specs [EL] logo](assets/images/home/specs-el.svg){ .logo-light .about-logo }
+![Specs [EL] logo](assets/images/home/specs-el-dark.svg){ .logo-dark .about-logo }
 
 We maintain the specification of Ethereum's execution layer and the tests that check clients against it. Both live in [ethereum/execution-specs](https://github.com/ethereum/execution-specs):
 

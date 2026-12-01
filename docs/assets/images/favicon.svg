@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 56 56" role="img" aria-label="Specs">
+  <title>Specs</title>
+  <style>
+    .el { color: #ffe14d; }
+    .cl { color: #4fe3c1; }
+    @media (prefers-color-scheme: light) {
+      .el { color: #7d6400; }
+      .cl { color: #00766a; }
+    }
+  </style>
+  <path d="M17 7H7v50h10" fill="none" class="el" stroke="currentColor" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M32 11v27l-12-7z" class="el" fill="currentColor"/>
+  <path d="M32 41v11L20 34z" class="el" fill="currentColor" fill-opacity="0.6"/>
+  <path d="M47 7h10v50H47" fill="none" class="cl" stroke="currentColor" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M32 11l12 20-12 7z" class="cl" fill="currentColor"/>
+  <path d="M32 41l12-7-12 18z" class="cl" fill="currentColor" fill-opacity="0.6"/>
+</svg>
