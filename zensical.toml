@@ -34,7 +34,7 @@ extra_css = ["assets/stylesheets/fonts.css", "assets/stylesheets/extra.css"]
 
 [project.theme]
 logo = "assets/images/home/specs-dark.png"
-favicon = "assets/images/favicon.ico"
+favicon = "assets/images/favicon.svg"
 language = "en"
 
 # Template overrides: the 404 page and the blog partials.

@@ -1,9 +1,12 @@
 /* ===== Palette =====
  *
  * Colours follow https://protocol.ethereum.foundation/: indigo (#313a88) on
- * light paper (#f4f4fb), and a lighter indigo plus the EF Protocol lime
- * (#ceff05) on the dark ink background. Every accent in this file reads these
- * variables, so changing the palette means changing only this block.
+ * light paper (#f4f4fb), and a lighter indigo on the dark ink background.
+ * That indigo is the accent for everything the team shares. The two
+ * sub-teams have a colour each for their bracketed names and marks: yellow
+ * for Specs [EL] and aqua for Specs [CL], with darker values on light paper.
+ * Every accent in this file reads these variables, so changing the palette
+ * means changing only this block.
  */
 
 :root,
@@ -12,7 +15,10 @@
   --specs-accent-hover: #4d57c4;
   --specs-accent-2: #5b4fcf;
   --specs-accent-rgb: 49 58 136;
-  --specs-spark: #313a88;
+  --specs-el: #7d6400;
+  --specs-el-rgb: 125 100 0;
+  --specs-cl: #00766a;
+  --specs-cl-rgb: 0 118 106;
   --md-default-bg-color: #f4f4fb;
   --md-primary-fg-color: #313a88;
 }
@@ -22,7 +28,10 @@
   --specs-accent-hover: #c9ceff;
   --specs-accent-2: #ceff05;
   --specs-accent-rgb: 165 173 255;
-  --specs-spark: #ceff05;
+  --specs-el: #ffe14d;
+  --specs-el-rgb: 255 225 77;
+  --specs-cl: #4fe3c1;
+  --specs-cl-rgb: 79 227 193;
   --md-default-bg-color: #191525;
   --md-primary-fg-color: #191525;
 }
@@ -343,8 +352,18 @@
   color: var(--specs-accent);
 }
 
-[data-md-color-scheme="slate"] .highlight {
-  color: var(--specs-spark);
+/* The bracketed sub-team names, [EL] and [CL], each in its colour: in the
+   home page headline, the navigation tabs and the sub-team page titles. */
+.specs-el {
+  color: var(--specs-el);
+}
+
+.specs-cl {
+  color: var(--specs-cl);
+}
+
+.hero-title .specs-plus {
+  opacity: 0.45;
 }
 
 /* Two cards, one per layer */
@@ -369,6 +388,19 @@
   background: rgb(var(--specs-accent-rgb) / 0.05);
 }
 
+/* Each card takes its sub-team's colour: border, mark, buttons and links. */
+.layer-card--el {
+  --specs-accent: var(--specs-el);
+  --specs-accent-hover: var(--specs-el);
+  --specs-accent-rgb: var(--specs-el-rgb);
+}
+
+.layer-card--cl {
+  --specs-accent: var(--specs-cl);
+  --specs-accent-hover: var(--specs-cl);
+  --specs-accent-rgb: var(--specs-cl-rgb);
+}
+
 .md-typeset .layer-card p {
   margin: 0 0 1rem;
   font-size: 0.85rem;
@@ -376,12 +408,27 @@
 }
 
 .md-typeset .layer-card__label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
   font-family: var(--specs-display-font);
   font-size: 1.5rem !important;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--specs-accent);
+  color: var(--md-default-fg-color);
   margin-bottom: 0.6rem !important;
+}
+
+/* The sub-team mark and the bracketed part of the name, in its colour */
+.layer-card__mark {
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: var(--specs-accent);
+}
+
+.layer-card__team {
+  color: var(--specs-accent);
 }
 
 .md-typeset .layer-card__links {
