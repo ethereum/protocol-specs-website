@@ -30,12 +30,6 @@ We must start the PQAI migration process as soon as possible so the community ha
 - [EIP-8253](https://eips.ethereum.org/EIPS/eip-8253), Bump nonce of zero-nonce storage accounts: Already included in Bogotá devnet-2, but very low priority.
 - The rest of the CFI'd (Considered for Inclusion) EIPs: We consider all other EIPs non-essential for the PQ transition, so they should be deferred to a follow-up fork.
 
-### Plan
-
-Our plan is to direct all of the team's resources to help deliver the scope proposed above, including but not limited to specs, tests, benchmarking, mempool testing and contract analysis.
-
-On contract analysis, work is ongoing to make [execution-specs](https://github.com/ethereum/execution-specs) better suited to this task, with PRs such as [#3905](https://github.com/ethereum/execution-specs/pull/3905) and [#3948](https://github.com/ethereum/execution-specs/pull/3948).
-
 ---
 
 ## Consensus layer
@@ -45,5 +39,7 @@ On contract analysis, work is ongoing to make [execution-specs](https://github.c
 ---
 
 ## Conclusion
+
+Our plan is to direct all of the team's resources to help deliver the scope proposed above, including but not limited to specs, tests, benchmarking, mempool testing and contract analysis.
 
 The team is ready and fully committed to helping in every way possible to make this migration as safe and fast as possible.
