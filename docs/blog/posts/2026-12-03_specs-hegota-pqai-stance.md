@@ -1,38 +1,45 @@
 ---
-title: "The EF Specs team's stance on a PQAI Hegotá"
-date: 2026-12-03
+title: "The EF Specs team stance on PQAI Hegotá"
+date: 2026-12-04
 authors: [justin, mario, danceratopz]
-description: "We share our stance on the minimum fork scope for PQAI protection in the execution and consensus layers."
+description: "We share the Specs Team stance on the minimum fork scope to ensure PQAI protection in Ethereum's Execution and Consensus Layers."
 ---
 
-The Specs team at the Ethereum Foundation (EF) fully supports accelerating the PQAI efforts.
+The Ethereum Foundation Specs team believes [PQAI](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) should be the sole priority for Hegotá.
 
-We share our preferences for each layer on what Heze (CL) and Bogotá (EL), the forks after Glamsterdam, should look like to accomplish this.
+Core developers need to act deliberately and swiftly to provide Ethereum and its users a smooth and safe transition from today's elliptic-curve signatures to quantum-safe cryptography. Speeding up PQ work alone is not enough: every additional EIP needs more testing and hardening, and extends the security review cycle before a quantum-safe Ethereum can ship. To deliver PQ protection safely and on time, we believe Hegotá's scope must be reduced to what the migration needs, and everything else deferred to a later fork.
 
-## Execution layer
+Below we share what we think Hegotá should keep and defer on each layer.
+
+## Execution layer (Bogotá)
 
 We must start the PQAI migration process as soon as possible so the community has enough time to migrate. Therefore, we support the following spec changes as a minimal Bogotá transition that allows users to migrate their accounts to PQAI safety.
 
-### Keep list
+### Include
 
-- [EIP-8141](https://eips.ethereum.org/EIPS/eip-8141), Frame Transaction: It's the cornerstone for enabling PQ on L1. We support making the following changes to the EIP, some of which already have an EIP change proposal:
-    - [PROOF frame support in EIP-8141](https://github.com/ethereum/EIPs/pull/12714): It allows simplified aggregation in the future, and it's what we have already spec'd and planned for Bogotá devnet-3.
-    - Envelope changes from [EIP-8250](https://eips.ethereum.org/EIPS/eip-8250) minus its functionality: It future-proofs the frame transaction format so this functionality can be added later, with minimal testing required now.
-    - The segregated witnesses idea from https://github.com/kevaundray/EIPs/pull/7: Allows modularity and future-proofs the transaction type for easier aggregation in a follow-up fork.
-- [EIP-8298](https://eips.ethereum.org/EIPS/eip-8298), SETCODEFROM: Allows accounts to migrate from an ECDSA externally-owned account to a smart account guarded by a PQ key.
-- [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), Account Code Restricted ecRecover: Allows migrated account users to protect themselves from permit signatures made with their old ECDSA key moving their funds without the authorization of their new PQ key.
-- [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483), Post-Quantum Material Registration: The minimum execution-layer change in Bogotá that lets consensus-layer validators register their PQ keys.
+- [EIP-8141 _Frame Transaction_](https://eips.ethereum.org/EIPS/eip-8141) is the cornerstone for migrating Ethereum accounts to PQ safety, and we support it with the following changes for Bogotá:
+    - [PROOF Frame support in EIP-8141](https://github.com/ethereum/EIPs/pull/12714) simplifies transaction aggregation in a later fork. Core developers already agreed to include it in [`bogota-devnet-3`](https://notes.ethereum.org/@ethpandaops/bogota-devnet-3) on [ACDT #105](https://forkcast.org/calls/acdt/105/).
+    - Transaction envelope changes that make EIP-8141 forward compatible with [EIP-8250 _Keyed Nonces for Frame Transactions_](https://eips.ethereum.org/EIPS/eip-8250). EIP-8250 itself is deferred, and can be added in a later fork without a breaking change.
+    - ["Segregated witnesses"](https://github.com/kevaundray/EIPs/pull/7) make the transaction type modular and future-proof, simplifying transaction aggregation in a later fork.
+- [EIP-8298 _SETCODEFROM Code Reuse Instruction_](https://eips.ethereum.org/EIPS/eip-8298) allows accounts to migrate from an ECDSA externally owned account to a smart account guarded by a PQ key.
+- [EIP-8151 _Account Code Restricted ecRecover_](https://eips.ethereum.org/EIPS/eip-8151) allows migrated accounts to block permit signatures from their old ECDSA key, so funds can't be moved without their new PQ key.
+- [EIP-8483 _Post-Quantum Material Registration_](https://eips.ethereum.org/EIPS/eip-8483) is the minimum execution-layer change in Bogotá that will allow consensus-layer validators to register their PQ keys.
 
-### Defer list
+### Defer
 
-- [EIP-8250](https://eips.ethereum.org/EIPS/eip-8250), [EIP-8272](https://eips.ethereum.org/EIPS/eip-8272), [EIP-7906](https://eips.ethereum.org/EIPS/eip-7906), Frame transaction bonus features: These are already included in Bogotá devnet-2, but would add testing load before the fork goes live. They can still be included in future forks.
-- [EIP-4758](https://eips.ethereum.org/EIPS/eip-4758), [EIP-8360](https://eips.ethereum.org/EIPS/eip-8360), Deactivate SELFDESTRUCT, TCREATE opcode: EIP-4758 is already included in Bogotá devnet-2, but without EIP-8360 it could introduce unnecessary problems for smart contract developers at a time when they should only worry about PQ migration.
-- [EIP-8253](https://eips.ethereum.org/EIPS/eip-8253), Bump nonce of zero-nonce storage accounts: Already included in Bogotá devnet-2, but very low priority.
-- The rest of the CFI'd (Considered for Inclusion) EIPs: We consider all other EIPs non-essential for the PQ transition, so they should be deferred to a follow-up fork.
+As stated above, we must reduce scope to deliver a quantum-safe Ethereum on time. This means deferring features that are not essential for the PQ migration:
+
+- Optional frame transaction features are already included in [`bogota-devnet-2`](https://notes.ethereum.org/@ethpandaops/bogota-devnet-2), but would add testing and hardening before the fork ships. They can still be included in a later fork:
+    - [EIP-8250 _Keyed Nonces for Frame Transactions_](https://eips.ethereum.org/EIPS/eip-8250)
+    - [EIP-8272 _Recent Roots for Frame Transactions_](https://eips.ethereum.org/EIPS/eip-8272)
+    - [EIP-7906 _Transaction Assertions via State Diff Opcode_](https://eips.ethereum.org/EIPS/eip-7906)
+- [EIP-4758 _Deactivate SELFDESTRUCT_](https://eips.ethereum.org/EIPS/eip-4758) is already included in `bogota-devnet-2`, but without [EIP-8360 _TCREATE Opcode_](https://eips.ethereum.org/EIPS/eip-8360) it could cause unnecessary problems for smart contract developers at a time when they should focus on PQ migration.
+- [EIP-8253 _Bump nonce of zero-nonce storage accounts_](https://eips.ethereum.org/EIPS/eip-8253) is already included in `bogota-devnet-2`, but is not needed for the PQ migration.
+- All other CFI'd (Considered for Inclusion) EIPs are non-essential for the PQ migration and should be deferred to a later fork.
 
 ---
 
-## Consensus layer
+## Consensus layer (Heze)
 
 ...
 
@@ -40,6 +47,6 @@ We must start the PQAI migration process as soon as possible so the community ha
 
 ## Conclusion
 
-Our plan is to direct all of the team's resources to help deliver the scope proposed above, including but not limited to specs, tests, benchmarking, mempool testing and contract analysis.
+Our plan is to direct all of the team's resources to help deliver the scope proposed above, including but not limited to specs, tests, benchmarking, mempool testing and smart contract analysis.
 
 The team is ready and fully committed to helping in every way possible to make this migration as safe and fast as possible.
