@@ -29,7 +29,7 @@ This EIP is the cornerstone for migrating Ethereum accounts to PQ safety. We sup
 
 #### [EIP-8298: SETCODEFROM Code Reuse Instruction](https://eips.ethereum.org/EIPS/eip-8298) { .eip-keep }
 
-This EIP allows an ECDSA externally owned account to keep its address and migrate to a smart account guarded by a PQ key. After migrating with this EIP the account has regular code, so [EIP-3607 _Reject transactions from senders with deployed code_](https://eips.ethereum.org/EIPS/eip-3607) blocks transactions from the old ECDSA key. We need this EIP, or a variant with the same result such as EIP-7851, so that users do not have to move all their assets to a new address to be safe.
+This EIP allows an ECDSA externally owned account to keep its address and migrate to a smart account guarded by a PQ key. After migrating with this EIP the account has regular code, so [EIP-3607 _Reject transactions from senders with deployed code_](https://eips.ethereum.org/EIPS/eip-3607) blocks transactions from the old ECDSA key. We need this EIP so that users do not have to move all their assets to a new address to be safe.
 
 #### [EIP-8151: Account Code Restricted ecRecover](https://eips.ethereum.org/EIPS/eip-8151) { .eip-keep }
 
