@@ -7,7 +7,7 @@ description: "We share the Specs Team stance on the minimum fork scope to ensure
 
 The Ethereum Foundation Specs team believes [PQAI](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) should be the sole priority for Hegotá, to move Ethereum and its users from today's elliptic-curve signatures to quantum-safe cryptography as quickly and safely as possible.
 
-Speeding up PQ work alone is not enough: every additional EIP needs more testing and hardening, and extends the security review cycle before a quantum-safe Ethereum can ship. Hegotá's scope should therefore be reduced to what the migration needs, and everything else deferred to a later fork.
+Speeding up PQ work alone is not enough: every additional EIP needs more testing and hardening, and extends the security review cycle before a quantum-safe Ethereum can ship. Hegotá's scope should therefore be reduced to what the migration needs, with everything else deferred (DFI'd) to a later fork.
 
 Removing EIPs already scheduled or considered for inclusion in a fork is a high bar that should only be crossed in exceptional circumstances. We believe that bar has been met: on December 2, the NSA [advised an immediate transition to post-quantum cryptography](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) for national security systems.
 
@@ -23,13 +23,13 @@ We must start the PQAI migration process as soon as possible so the community ha
 
 This EIP is the cornerstone for migrating Ethereum accounts to PQ safety. We support it with the following changes for Bogotá:
 
-- [PROOF Frame support in EIP-8141](https://github.com/ethereum/EIPs/pull/12714) simplifies transaction aggregation in a later fork. Core developers already agreed to include it in [`bogota-devnet-3`](https://notes.ethereum.org/@ethpandaops/bogota-devnet-3) on [ACDT #105](https://forkcast.org/calls/acdt/105/).
+- [PROOF Frame support in EIP-8141](https://github.com/ethereum/EIPs/pull/12714) enshrines leanSPHINCS, a hash-based signature scheme, as a native verifier, so that frame transactions ship with a quantum-safe signature scheme from day one, and simplifies transaction aggregation in a later fork. Core developers already agreed on [ACDT #105](https://forkcast.org/calls/acdt/105/) to include native leanSPHINCS through PROOF frames in [`bogota-devnet-3`](https://notes.ethereum.org/@ethpandaops/bogota-devnet-3), while its parameters are being finalized. As [Vitalik Buterin notes](https://x.com/VitalikButerin/status/2128671226604495203), native leanSPHINCS is not strictly necessary, because SPHINCS- can already be verified in the EVM, but it makes accounts created today forward compatible with [EIP-8288](https://eips.ethereum.org/EIPS/eip-8288) in-mempool aggregation.
 - Transaction envelope changes that make EIP-8141 forward compatible with [EIP-8250](#eip-8250-keyed-nonces-for-frame-transactions). EIP-8250 itself is deferred, and can be added in a later fork without a breaking change.
 - ["Segregated witnesses"](https://github.com/kevaundray/EIPs/pull/7) make the transaction type modular and future-proof, simplifying transaction aggregation in a later fork.
 
 #### [EIP-8298: SETCODEFROM Code Reuse Instruction](https://eips.ethereum.org/EIPS/eip-8298) { .eip-keep }
 
-This EIP allows an ECDSA externally owned account to migrate to a smart account guarded by a PQ key. Together with [EIP-3607 _Reject transactions from senders with deployed code_](https://eips.ethereum.org/EIPS/eip-3607), this means the old ECDSA key can no longer send transactions.
+This EIP allows an ECDSA externally owned account to keep its address and migrate to a smart account guarded by a PQ key. After migrating with this EIP the account has regular code, so [EIP-3607 _Reject transactions from senders with deployed code_](https://eips.ethereum.org/EIPS/eip-3607) blocks transactions from the old ECDSA key. We need this EIP, or a variant with the same result such as EIP-7851, so that users do not have to move all their assets to a new address to be safe.
 
 #### [EIP-8151: Account Code Restricted ecRecover](https://eips.ethereum.org/EIPS/eip-8151) { .eip-keep }
 
