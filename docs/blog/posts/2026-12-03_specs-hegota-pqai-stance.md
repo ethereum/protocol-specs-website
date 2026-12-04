@@ -1,7 +1,7 @@
 ---
 title: "The EF Specs team stance on PQAI Hegotá"
 date: 2026-12-04
-authors: [justin, mario, danceratopz]
+authors: [justin, mario, danceratopz, jochem]
 description: "We share the Specs Team stance on the minimum fork scope to ensure PQAI protection in Ethereum's Execution and Consensus Layers."
 ---
 
@@ -22,7 +22,7 @@ We must start the PQAI migration process as soon as possible so the community ha
     - Transaction envelope changes that make EIP-8141 forward compatible with [EIP-8250 _Keyed Nonces for Frame Transactions_](https://eips.ethereum.org/EIPS/eip-8250). EIP-8250 itself is deferred, and can be added in a later fork without a breaking change.
     - ["Segregated witnesses"](https://github.com/kevaundray/EIPs/pull/7) make the transaction type modular and future-proof, simplifying transaction aggregation in a later fork.
 - [EIP-8298 _SETCODEFROM Code Reuse Instruction_](https://eips.ethereum.org/EIPS/eip-8298) allows an ECDSA externally owned account to migrate to a smart account guarded by a PQ key. Together with [EIP-3607 _Reject transactions from senders with deployed code_](https://eips.ethereum.org/EIPS/eip-3607), this means the old ECDSA key can no longer send transactions.
-- [EIP-8151 _Account Code Restricted ecRecover_](https://eips.ethereum.org/EIPS/eip-8151) closes the remaining entry point: it makes the `ecrecover` precompile reject signatures from a migrated account's old ECDSA key, so signatures such as permits can no longer authorize moving its funds.
+- [EIP-8151 _Account Code Restricted ecRecover_](https://eips.ethereum.org/EIPS/eip-8151) closes the remaining entry point: it makes the `ecrecover` precompile reject signatures from a migrated account's old ECDSA key, so signatures such as permits ([ERC-2612](https://eips.ethereum.org/EIPS/eip-2612)) can no longer authorize moving its funds.
 - [EIP-8483 _Post-Quantum Material Registration_](https://eips.ethereum.org/EIPS/eip-8483) is the minimum execution-layer change in Bogotá that will allow consensus-layer validators to register their PQ keys.
 
 ### Defer
