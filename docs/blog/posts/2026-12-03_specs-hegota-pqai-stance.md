@@ -13,6 +13,23 @@ Removing EIPs already scheduled or considered for inclusion in a fork is a high 
 
 Below we share what we think Hegotá should keep and defer on each layer.
 
+## TL;DR
+
+We propose that Hegotá include only the EIPs below, and that every other EIP be deferred to a later fork.
+
+**Execution layer (Bogotá)**
+
+- [EIP-8141: Frame Transaction](https://eips.ethereum.org/EIPS/eip-8141), with PROOF frames for native leanSPHINCS
+- [EIP-8298: SETCODEFROM Code Reuse Instruction](https://eips.ethereum.org/EIPS/eip-8298)
+- [EIP-8151: Account Code Restricted ecRecover](https://eips.ethereum.org/EIPS/eip-8151)
+- [EIP-8483: Post-Quantum Material Registration](https://eips.ethereum.org/EIPS/eip-8483)
+
+**Consensus layer (Heze)**
+
+- [EIP-8015: Remove `deposit` and `eth1data` fields](https://eips.ethereum.org/EIPS/eip-8015)
+- [EIP-8365: Disallow new 0x00 validators](https://eips.ethereum.org/EIPS/eip-8365)
+- [EIP-8483: Post-Quantum Material Registration](https://eips.ethereum.org/EIPS/eip-8483)
+
 ## Execution layer (Bogotá)
 
 We must start the PQAI migration process as soon as possible so the community has enough time to migrate. Therefore, we support the following spec changes as a minimal Bogotá transition that allows users to migrate their accounts to PQAI safety.
@@ -34,6 +51,17 @@ This EIP allows an ECDSA externally owned account to keep its address and migrat
 #### [EIP-8151: Account Code Restricted ecRecover](https://eips.ethereum.org/EIPS/eip-8151) { .eip-keep }
 
 This EIP closes the remaining entry point: it makes the `ecrecover` precompile reject signatures from a migrated account's old ECDSA key, so signatures such as permits ([ERC-2612](https://eips.ethereum.org/EIPS/eip-2612)) can no longer authorize moving its funds.
+
+Unlike the other EIPs we propose to include, this one is not a clear-cut decision, and it is the most likely to cause trouble for existing contracts:
+
+- A successful `ecrecover` on a cold account goes from 3,000 to 6,100 gas, so contracts that call the precompile with a fixed 3,000 gas stipend will fail on every valid signature. On-chain analysis shows that many deployed contracts depend on `ecrecover`.
+- `ecrecover` starts to depend on account state. This affects L2 fault proofs, and means frame transaction mempools must track signer dependencies.
+- It adds testing work to a fork that we want to keep minimal, and the outreach it needs, similar to that for [EIP-8037](https://eips.ethereum.org/EIPS/eip-8037), takes months.
+- It does not strictly need to ship on day one, because it also protects accounts that migrated before it activated.
+
+We still believe the benefits outweigh the costs. With this EIP, migrating fully protects an account from the first day: neither transactions nor permits signed with the old key can move its funds, so nobody who migrates is left thinking they are safe when they are not. The message to users stays simple: migrate and you are safe. Contract developers and wallets get the change signalled early and only have to adapt once, instead of under pressure in an emergency fork later.
+
+For this to work, mitigation must start now: identifying affected contracts, reaching out to their developers, and working with L2 teams on the impact on fault proofs.
 
 #### [EIP-8483: Post-Quantum Material Registration](https://eips.ethereum.org/EIPS/eip-8483) { .eip-keep }
 
