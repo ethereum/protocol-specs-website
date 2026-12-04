@@ -41,7 +41,41 @@ As stated above, we must reduce scope to deliver a quantum-safe Ethereum on time
 
 ## Consensus layer (Heze)
 
-...
+### Include
+
+#### [EIP-8015: Remove `deposit` and `eth1data` fields](https://eips.ethereum.org/EIPS/eip-8015)
+
+This EIP removes beacon chain fields made obsolete by [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) in-protocol deposits. It is not needed for the PQ migration, but it does not complicate the migration either. It is a simple and self-contained change, and keeping it is less work than removing it. It has broad support from core developers and is the only non-headliner EIP already scheduled for inclusion in Heze.
+
+#### [EIP-8365: Disallow new 0x00 validators](https://eips.ethereum.org/EIPS/eip-8365)
+
+This EIP stops new validators from being created with BLS (`0x00`) withdrawal credentials. Such validators cannot register PQ material without first converting to `0x01` withdrawal credentials, because registration is done through execution-layer requests that must come from the validator's execution withdrawal address. Validators that remain `0x00` will be forcibly exited during the PQ migration upgrade, so allowing new ones would only increase the number of validators that must later be exited.
+
+#### [EIP-8483: Post-Quantum Material Registration](https://eips.ethereum.org/EIPS/eip-8483)
+
+This EIP allows validators to register their PQ material ahead of the PQ migration, and it is the most important consensus-layer change in Heze. Validators need enough time to register, and the migration can only begin once a sufficient share of the validator set has registered. For the PQ migration to happen in 2027, this EIP must ship in Heze.
+
+### Defer
+
+#### [EIP-7805: Fork-choice enforced Inclusion Lists (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)
+
+This EIP strengthens Ethereum's censorship resistance by having a committee of validators publish inclusion lists of transactions that each execution payload must satisfy. FOCIL remains an important part of Ethereum's future. However, its interactions with frame transactions would complicate the PQ migration, so it should be deferred.
+
+#### [EIP-8148: Custom sweep threshold for validators](https://eips.ethereum.org/EIPS/eip-8148)
+
+This EIP allows validators with compounding (`0x02`) withdrawal credentials to set a custom balance threshold above which their rewards are swept to their withdrawal address. It may encourage `0x01` validators to consolidate, but it is not needed for the PQ migration.
+
+#### [EIP-8334: Bundled Attestation Propagation](https://github.com/ethereum/EIPs/pull/11905)
+
+This EIP propagates attestations in bundles that deduplicate their shared attestation data, which reduces bandwidth and latency within a subnet. However, attestations will change significantly in the PQ migration upgrade. Modifying them in Heze as well would complicate testing for both upgrades.
+
+#### [EIP-8383: Reduce CL Block Retention Window](https://eips.ethereum.org/EIPS/eip-8383)
+
+This EIP reduces the minimum window for which consensus-layer clients must serve historical blocks from 33,024 epochs (about five months) to 8,192 epochs (about 36 days). It lowers storage requirements for node operators, but it is not needed for the PQ migration.
+
+#### [EIP-8411: Fast Execution Payload Broadcast](https://eips.ethereum.org/EIPS/eip-8411)
+
+This EIP splits the execution payload into chunks that are broadcast separately, each verifiable against a Merkle root committed in the builder's bid. Execution payloads will become considerably larger once transactions carry leanSPHINCS signatures. Chunking would help these larger payloads propagate faster. However, it is a fairly complex change compared to the EIPs listed for inclusion, and it would almost certainly delay the Heze upgrade.
 
 ---
 
