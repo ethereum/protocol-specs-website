@@ -5,9 +5,11 @@ authors: [justin, mario, danceratopz, jochem]
 description: "We share the Specs Team stance on the minimum fork scope to ensure PQAI protection in Ethereum's Execution and Consensus Layers."
 ---
 
-The Ethereum Foundation Specs team believes [PQAI](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) should be the sole priority for Hegotá.
+The Ethereum Foundation Specs team believes [PQAI](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) should be the sole priority for Hegotá, to move Ethereum and its users from today's elliptic-curve signatures to quantum-safe cryptography as quickly and safely as possible.
 
-Core developers need to act deliberately and swiftly to provide Ethereum and its users a smooth and safe transition from today's elliptic-curve signatures to quantum-safe cryptography. Speeding up PQ work alone is not enough: every additional EIP needs more testing and hardening, and extends the security review cycle before a quantum-safe Ethereum can ship. To deliver PQ protection safely and on time, we believe Hegotá's scope must be reduced to what the migration needs, and everything else deferred to a later fork.
+Speeding up PQ work alone is not enough: every additional EIP needs more testing and hardening, and extends the security review cycle before a quantum-safe Ethereum can ship. Hegotá's scope should therefore be reduced to what the migration needs, and everything else deferred to a later fork.
+
+Removing EIPs already scheduled or considered for inclusion in a fork is a high bar that should only be crossed in exceptional circumstances. We believe that bar has been met: on December 2, the NSA [advised an immediate transition to post-quantum cryptography](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) for national security systems.
 
 Below we share what we think Hegotá should keep and defer on each layer.
 
