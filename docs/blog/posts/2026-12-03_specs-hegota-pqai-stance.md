@@ -130,10 +130,14 @@ This EIP reduces the minimum window for which consensus-layer clients must serve
 
 This EIP splits the execution payload into chunks that are broadcast separately, each verifiable against a Merkle root committed in the builder's bid. Execution payloads will become considerably larger once transactions carry leanSPHINCS signatures. Chunking would help these larger payloads propagate faster. However, it is a fairly complex change compared to the EIPs listed for inclusion, and it would almost certainly delay the Heze upgrade.
 
+#### [EIP-8015: Remove `deposit` and `eth1data` fields](https://eips.ethereum.org/EIPS/eip-8015) { .eip-defer }
+
+This EIP removes beacon chain fields made obsolete by [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) in-protocol deposits. It is a simple, self-contained change and is already scheduled for inclusion in Heze, but it is not needed for the PQ migration, and like any other change it would add testing before the fork ships.
+
 ---
 
 ## Conclusion
 
 Our plan is to direct all of the team's resources to help deliver the scope proposed above, including but not limited to specs, tests, benchmarking, mempool testing and smart contract analysis.
 
-The team is ready and fully committed to helping in every way possible to make this migration as safe and fast as possible.
+The team is ready and fully committed to helping in every way we can to make this migration as safe and fast as possible.
