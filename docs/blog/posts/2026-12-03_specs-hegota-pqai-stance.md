@@ -20,13 +20,12 @@ We propose that Hegotá include only the EIPs below, and that every other EIP be
 **Execution layer (Bogotá)**
 
 - [EIP-8141: Frame Transaction](https://eips.ethereum.org/EIPS/eip-8141), with PROOF frames for native leanSPHINCS
-- [EIP-8298: SETCODEFROM Code Reuse Instruction](https://eips.ethereum.org/EIPS/eip-8298)
+- A PQ account migration path, likely [EIP-8298: SETCODEFROM Code Reuse Instruction](https://eips.ethereum.org/EIPS/eip-8298)
 - [EIP-8151: Account Code Restricted ecRecover](https://eips.ethereum.org/EIPS/eip-8151)
 - [EIP-8483: Post-Quantum Material Registration](https://eips.ethereum.org/EIPS/eip-8483)
 
 **Consensus layer (Heze)**
 
-- [EIP-8015: Remove `deposit` and `eth1data` fields](https://eips.ethereum.org/EIPS/eip-8015)
 - [EIP-8365: Disallow new 0x00 validators](https://eips.ethereum.org/EIPS/eip-8365)
 - [EIP-8483: Post-Quantum Material Registration](https://eips.ethereum.org/EIPS/eip-8483)
 
@@ -40,13 +39,13 @@ We must start the PQAI migration process as soon as possible so the community ha
 
 This EIP is the cornerstone for migrating Ethereum accounts to PQ safety. We support it with the following changes for Bogotá:
 
-- [PROOF Frame support in EIP-8141](https://github.com/ethereum/EIPs/pull/12714) enshrines leanSPHINCS, a hash-based signature scheme, as a native verifier, so that frame transactions ship with a quantum-safe signature scheme from day one, and simplifies transaction aggregation in a later fork. Core developers already agreed on [ACDT #105](https://forkcast.org/calls/acdt/105/) to include native leanSPHINCS through PROOF frames in [`bogota-devnet-3`](https://notes.ethereum.org/@ethpandaops/bogota-devnet-3), while its parameters are being finalized. As [Vitalik Buterin notes](https://x.com/VitalikButerin/status/2128671226604495203), native leanSPHINCS is not strictly necessary, because SPHINCS- can already be verified in the EVM, but it makes accounts created today forward compatible with [EIP-8288](https://eips.ethereum.org/EIPS/eip-8288) in-mempool aggregation.
+- [PROOF Frame support in EIP-8141](https://github.com/ethereum/EIPs/pull/12714) enshrines leanSPHINCS, a hash-based signature scheme, as a native verifier, so that frame transactions ship with a quantum-safe signature scheme from day one, and simplifies transaction aggregation in a later fork. Core developers already agreed on [ACDT #105](https://forkcast.org/calls/acdt/105/) to include native leanSPHINCS through PROOF frames in [`bogota-devnet-3`](https://notes.ethereum.org/@ethpandaops/bogota-devnet-3), while its parameters are being finalized. As [Vitalik Buterin notes](https://x.com/VitalikButerin/status/2128671226604495203), native leanSPHINCS is not strictly necessary, because SPHINCS-style signatures can already be verified in the EVM, but it makes accounts created today forward compatible with [EIP-8288](https://eips.ethereum.org/EIPS/eip-8288) in-mempool aggregation.
 - Transaction envelope changes that make EIP-8141 forward compatible with [EIP-8250](#eip-8250-keyed-nonces-for-frame-transactions). EIP-8250 itself is deferred, and can be added in a later fork without a breaking change.
 - ["Segregated witnesses"](https://github.com/kevaundray/EIPs/pull/7) make the transaction type modular and future-proof, simplifying transaction aggregation in a later fork.
 
-#### [EIP-8298: SETCODEFROM Code Reuse Instruction](https://eips.ethereum.org/EIPS/eip-8298) { .eip-keep }
+#### PQ account migration, likely [EIP-8298: SETCODEFROM](https://eips.ethereum.org/EIPS/eip-8298) { .eip-keep }
 
-This EIP allows an ECDSA externally owned account to keep its address and migrate to a smart account guarded by a PQ key. After migrating with this EIP the account has regular code, so [EIP-3607 _Reject transactions from senders with deployed code_](https://eips.ethereum.org/EIPS/eip-3607) blocks transactions from the old ECDSA key. We need this EIP so that users do not have to move all their assets to a new address to be safe.
+Hegotá must give existing ECDSA externally owned accounts a way to keep their address and switch to a PQ key, so that users do not have to move all their assets to a new address to be safe. We expect EIP-8298 to provide this: it is the cleanest way to migrate an externally owned account directly to a smart account guarded by a PQ key, without adding a new protocol-level delegation mechanism. After migrating, the account has regular code, so [EIP-3607 _Reject transactions from senders with deployed code_](https://eips.ethereum.org/EIPS/eip-3607) blocks transactions from the old ECDSA key. However, its specification is not final: it currently allows an account to set arbitrary code, and we are evaluating whether that needs tighter restrictions or a safer mechanism. Alternative approaches also remain under consideration.
 
 #### [EIP-8151: Account Code Restricted ecRecover](https://eips.ethereum.org/EIPS/eip-8151) { .eip-keep }
 
@@ -100,10 +99,6 @@ All other CFI'd (Considered for Inclusion) EIPs are non-essential for the PQ mig
 ## Consensus layer (Heze)
 
 ### Include
-
-#### [EIP-8015: Remove `deposit` and `eth1data` fields](https://eips.ethereum.org/EIPS/eip-8015) { .eip-keep }
-
-This EIP removes beacon chain fields made obsolete by [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) in-protocol deposits. It is not needed for the PQ migration, but it does not complicate the migration either. It is a simple and self-contained change, and keeping it is less work than removing it. It has broad support from core developers and is the only non-headliner EIP already scheduled for inclusion in Heze.
 
 #### [EIP-8365: Disallow new 0x00 validators](https://eips.ethereum.org/EIPS/eip-8365) { .eip-keep }
 
