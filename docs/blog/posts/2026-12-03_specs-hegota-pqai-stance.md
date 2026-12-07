@@ -20,8 +20,8 @@ We propose that Hegotá include only the EIPs below, and that every other EIP be
 **Execution layer (Bogotá)**
 
 - [EIP-8141: Frame Transaction](https://eips.ethereum.org/EIPS/eip-8141), with PROOF frames for native leanSPHINCS
-- A PQ account migration path, likely [EIP-8298: SETCODEFROM Code Reuse Instruction](https://eips.ethereum.org/EIPS/eip-8298)
 - [EIP-8151: Account Code Restricted ecRecover](https://eips.ethereum.org/EIPS/eip-8151)
+- A PQ account migration path, likely [EIP-8298: SETCODEFROM Code Reuse Instruction](https://eips.ethereum.org/EIPS/eip-8298)
 - [EIP-8483: Post-Quantum Material Registration](https://eips.ethereum.org/EIPS/eip-8483)
 
 **Consensus layer (Heze)**
@@ -43,13 +43,9 @@ This EIP is the cornerstone for migrating Ethereum accounts to PQ safety. We sup
 - Transaction envelope changes that make EIP-8141 forward compatible with [EIP-8250](#eip-8250-keyed-nonces-for-frame-transactions). EIP-8250 itself is deferred, and can be added in a later fork without a breaking change.
 - ["Segregated witnesses"](https://github.com/kevaundray/EIPs/pull/7) make the transaction type modular and future-proof, simplifying transaction aggregation in a later fork.
 
-#### PQ account migration, likely [EIP-8298: SETCODEFROM](https://eips.ethereum.org/EIPS/eip-8298) { .eip-keep }
-
-Hegotá must give existing ECDSA externally owned accounts a way to keep their address and switch to a PQ key, so that users do not have to move all their assets to a new address to be safe. We expect EIP-8298 to provide this: it is the cleanest way to migrate an externally owned account directly to a smart account guarded by a PQ key, without adding a new protocol-level delegation mechanism. After migrating, the account has regular code, so [EIP-3607 _Reject transactions from senders with deployed code_](https://eips.ethereum.org/EIPS/eip-3607) blocks transactions from the old ECDSA key. However, its specification is not final: it currently allows an account to set arbitrary code, and we are evaluating whether that needs tighter restrictions or a safer mechanism. Alternative approaches also remain under consideration.
-
 #### [EIP-8151: Account Code Restricted ecRecover](https://eips.ethereum.org/EIPS/eip-8151) { .eip-keep }
 
-This EIP closes the remaining entry point: it makes the `ecrecover` precompile reject signatures from a migrated account's old ECDSA key, so signatures such as permits ([ERC-2612](https://eips.ethereum.org/EIPS/eip-2612)) can no longer authorize moving its funds.
+Together with the PQ account migration below, this EIP closes every entry point for a migrated account's old ECDSA key: it makes the `ecrecover` precompile reject its signatures, so signatures such as permits ([ERC-2612](https://eips.ethereum.org/EIPS/eip-2612)) can no longer authorize moving its funds.
 
 Unlike the other EIPs we propose to include, this one is not a clear-cut decision, and it is the most likely to cause trouble for existing contracts:
 
@@ -62,6 +58,10 @@ We still believe the benefits outweigh the costs. With this EIP, migrating fully
 
 For this to work, mitigation must start now: identifying affected contracts, reaching out to their developers, and working with L2 teams on the impact on fault proofs.
 
+#### PQ account migration, likely [EIP-8298: SETCODEFROM](https://eips.ethereum.org/EIPS/eip-8298) { .eip-keep }
+
+Hegotá must give existing ECDSA externally owned accounts a way to keep their address and switch to a PQ key, so that users do not have to move all their assets to a new address to be safe. We expect EIP-8298 to provide this: it is the cleanest way to migrate an externally owned account directly to a smart account guarded by a PQ key, without adding a new protocol-level delegation mechanism. After migrating, the account has regular code, so [EIP-3607 _Reject transactions from senders with deployed code_](https://eips.ethereum.org/EIPS/eip-3607) blocks transactions from the old ECDSA key. However, its specification is not final: it currently allows an account to set arbitrary code, and we are evaluating whether that needs tighter restrictions or a safer mechanism. Alternative approaches also remain under consideration.
+
 #### [EIP-8483: Post-Quantum Material Registration](https://eips.ethereum.org/EIPS/eip-8483) { .eip-keep }
 
 This EIP is the minimum execution-layer change in Bogotá that will allow consensus-layer validators to register their PQ keys. Its consensus-layer side is described in the [consensus layer section](#consensus-layer-heze) below.
@@ -70,25 +70,25 @@ This EIP is the minimum execution-layer change in Bogotá that will allow consen
 
 As stated above, we must reduce scope to deliver a quantum-safe Ethereum on time. This means deferring features that are not essential for the PQ migration, including some already in [`bogota-devnet-2`](https://notes.ethereum.org/@ethpandaops/bogota-devnet-2): each of them would add testing and hardening before the fork ships.
 
-#### [EIP-8250: Keyed Nonces for Frame Transactions](https://eips.ethereum.org/EIPS/eip-8250) { .eip-defer }
+#### [EIP-4758: Deactivate SELFDESTRUCT](https://eips.ethereum.org/EIPS/eip-4758) { .eip-defer }
 
-This EIP replaces the single sender nonce of a frame transaction with a set of nonce keys, so that transactions with non-overlapping keys can be included independently of each other. This helps privacy applications share one sender across many users. With the envelope changes described above, it can be added in a later fork without a breaking change.
-
-#### [EIP-8272: Recent Roots for Frame Transactions](https://eips.ethereum.org/EIPS/eip-8272) { .eip-defer }
-
-This EIP lets frame transactions verify recent roots through a canonical `VERIFY` frame, and invalidates the transaction if a check fails. It needs no change to the frame transaction envelope, so it can be added in a later fork.
+This EIP is already included in `bogota-devnet-2`, but without [EIP-8360 _TCREATE Opcode_](https://eips.ethereum.org/EIPS/eip-8360) it could cause unnecessary problems for smart contract developers at a time when they should focus on PQ migration.
 
 #### [EIP-7906: Transaction Assertions via State Diff Opcode](https://eips.ethereum.org/EIPS/eip-7906) { .eip-defer }
 
 This EIP adds an `ASSERT` frame mode and two opcodes that let a wallet or dApp attach an on-chain assertion to a transaction, and discard the transaction's effects if the assertion fails. It reduces the risk of blind signing, but it is a large change that is not needed for the PQ migration.
 
-#### [EIP-4758: Deactivate SELFDESTRUCT](https://eips.ethereum.org/EIPS/eip-4758) { .eip-defer }
+#### [EIP-8250: Keyed Nonces for Frame Transactions](https://eips.ethereum.org/EIPS/eip-8250) { .eip-defer }
 
-This EIP is already included in `bogota-devnet-2`, but without [EIP-8360 _TCREATE Opcode_](https://eips.ethereum.org/EIPS/eip-8360) it could cause unnecessary problems for smart contract developers at a time when they should focus on PQ migration.
+This EIP replaces the single sender nonce of a frame transaction with a set of nonce keys, so that transactions with non-overlapping keys can be included independently of each other. This helps privacy applications share one sender across many users. With the envelope changes described above, it can be added in a later fork without a breaking change.
 
 #### [EIP-8253: Bump nonce of zero-nonce storage accounts](https://eips.ethereum.org/EIPS/eip-8253) { .eip-defer }
 
 This EIP sets the nonce to `1` for a configured list of accounts that have empty code, a zero nonce and non-empty storage, so contract creation no longer needs a storage check. It is already included in `bogota-devnet-2`, but is not needed for the PQ migration.
+
+#### [EIP-8272: Recent Roots for Frame Transactions](https://eips.ethereum.org/EIPS/eip-8272) { .eip-defer }
+
+This EIP lets frame transactions verify recent roots through a canonical `VERIFY` frame, and invalidates the transaction if a check fails. It needs no change to the frame transaction envelope, so it can be added in a later fork.
 
 #### Other CFI'd EIPs { .eip-defer }
 
@@ -114,6 +114,10 @@ This EIP allows validators to register their PQ material ahead of the PQ migrati
 
 This EIP strengthens Ethereum's censorship resistance by having a committee of validators publish inclusion lists of transactions that each execution payload must satisfy. FOCIL remains an important part of Ethereum's future. However, its interactions with frame transactions would complicate the PQ migration, so it should be deferred.
 
+#### [EIP-8015: Remove `deposit` and `eth1data` fields](https://eips.ethereum.org/EIPS/eip-8015) { .eip-defer }
+
+This EIP removes beacon chain fields made obsolete by [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) in-protocol deposits. It is a simple, self-contained change and is already scheduled for inclusion in Heze, but it is not needed for the PQ migration, and like any other change it would add testing before the fork ships.
+
 #### [EIP-8148: Custom sweep threshold for validators](https://eips.ethereum.org/EIPS/eip-8148) { .eip-defer }
 
 This EIP allows validators with compounding (`0x02`) withdrawal credentials to set a custom balance threshold above which their rewards are swept to their withdrawal address. It may encourage `0x01` validators to consolidate, but it is not needed for the PQ migration.
@@ -129,10 +133,6 @@ This EIP reduces the minimum window for which consensus-layer clients must serve
 #### [EIP-8411: Fast Execution Payload Broadcast](https://eips.ethereum.org/EIPS/eip-8411) { .eip-defer }
 
 This EIP splits the execution payload into chunks that are broadcast separately, each verifiable against a Merkle root committed in the builder's bid. Execution payloads will become considerably larger once transactions carry leanSPHINCS signatures. Chunking would help these larger payloads propagate faster. However, it is a fairly complex change compared to the EIPs listed for inclusion, and it would almost certainly delay the Heze upgrade.
-
-#### [EIP-8015: Remove `deposit` and `eth1data` fields](https://eips.ethereum.org/EIPS/eip-8015) { .eip-defer }
-
-This EIP removes beacon chain fields made obsolete by [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) in-protocol deposits. It is a simple, self-contained change and is already scheduled for inclusion in Heze, but it is not needed for the PQ migration, and like any other change it would add testing before the fork ships.
 
 ---
 
