@@ -36,3 +36,8 @@ authors:
     description: Specs [CL]
     avatar: assets/images/team/jihoonsong.png
     url: team/#jihoon-song
+  jochem:
+    name: Jochem Brouwer
+    description: Specs [EL]
+    avatar: assets/images/team/jochem-brouwer.jpg
+    url: team/#jochem

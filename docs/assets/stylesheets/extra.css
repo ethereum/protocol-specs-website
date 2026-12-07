@@ -1,3 +1,5 @@
+@charset "UTF-8";
+
 /* ===== Palette =====
  *
  * Colours follow https://protocol.ethereum.foundation/: indigo (#313a88) on
@@ -474,4 +476,53 @@
 /* About page logo */
 .md-typeset img.about-logo {
   width: 96px;
+}
+
+/* ===== Include/defer markers on blog EIP headings =====
+ *
+ * Add { .eip-keep } or { .eip-defer } to a heading to prefix it with a
+ * plus or minus badge.
+ */
+
+:root,
+[data-md-color-scheme="default"] {
+  --specs-keep: #1f7a3a;
+  --specs-keep-rgb: 31 122 58;
+  --specs-defer: #b3261e;
+  --specs-defer-rgb: 179 38 30;
+}
+
+[data-md-color-scheme="slate"] {
+  --specs-keep: #6ee69a;
+  --specs-keep-rgb: 110 230 154;
+  --specs-defer: #ff8a80;
+  --specs-defer-rgb: 255 138 128;
+}
+
+.md-typeset h4.eip-keep::before,
+.md-typeset h4.eip-defer::before {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4em;
+  height: 1.4em;
+  margin-right: 0.5em;
+  border-radius: 0.3em;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: -0.15em;
+}
+
+.md-typeset h4.eip-keep::before {
+  content: "+";
+  color: var(--specs-keep);
+  background: rgb(var(--specs-keep-rgb) / 0.14);
+  box-shadow: inset 0 0 0 1px rgb(var(--specs-keep-rgb) / 0.45);
+}
+
+.md-typeset h4.eip-defer::before {
+  content: "\2212";
+  color: var(--specs-defer);
+  background: rgb(var(--specs-defer-rgb) / 0.14);
+  box-shadow: inset 0 0 0 1px rgb(var(--specs-defer-rgb) / 0.45);
 }
