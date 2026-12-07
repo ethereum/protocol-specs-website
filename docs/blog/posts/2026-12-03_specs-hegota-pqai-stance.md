@@ -116,7 +116,7 @@ This EIP strengthens Ethereum's censorship resistance by having a committee of v
 
 #### [EIP-8015: Remove `deposit` and `eth1data` fields](https://eips.ethereum.org/EIPS/eip-8015) { .eip-defer }
 
-This EIP removes beacon chain fields made obsolete by [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) in-protocol deposits. It is a simple, self-contained change and is already scheduled for inclusion in Heze, but it is not needed for the PQ migration, and like any other change it would add testing before the fork ships.
+This EIP removes beacon chain fields made obsolete by [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) in-protocol deposits. It is a simple and self-contained change, but it is not needed for the PQ migration. Only EIPs that clearly advance the migration should be included in Heze. Including this one could set a precedent for adding other non-essential EIPs on the grounds that they are also simple.
 
 #### [EIP-8148: Custom sweep threshold for validators](https://eips.ethereum.org/EIPS/eip-8148) { .eip-defer }
 
